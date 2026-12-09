@@ -1,0 +1,787 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>SPACE ARCHIVE</title>
+
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+
+<body>
+
+<main>
+
+  <!-- ==================================
+       SCENE 01
+       WHAT IS THE INTERIOR?
+  ================================== -->
+
+  <section class="scene scene01" id="scene01">
+
+    <div class="scene01-screen">
+
+      <!-- 왼쪽 텍스트 -->
+      <div class="scene01-title">
+        <h1>
+          <span>What is</span>
+          <span>the <em>interior</em>?</span>
+        </h1>
+      </div>
+
+      <!-- 오른쪽 인테리어 요소 -->
+      <div class="scene01-objects">
+
+        <img
+          src="./images/scene01/shelf.png"
+          class="scene01-object shelf"
+          alt="원목 선반"
+        >
+
+        <img
+          src="./images/scene01/material01.png"
+          class="scene01-object material01"
+          alt="흰색 소재"
+        >
+
+        <img
+          src="./images/scene01/material02.png"
+          class="scene01-object material02"
+          alt="파란색 타일"
+        >
+
+        <img
+          src="./images/scene01/chair.png"
+          class="scene01-object chair"
+          alt="금속 의자"
+        >
+
+        <img
+          src="./images/scene01/lamp.png"
+          class="scene01-object lamp"
+          alt="파란색 조명"
+        >
+
+        <img
+          src="./images/scene01/plant.png"
+          class="scene01-object plant"
+          alt="식물"
+        >
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ==================================
+       SCENE 02
+       예쁜 공간과 살고 싶은 공간
+  ================================== -->
+
+  <section class="scene scene02" id="scene02">
+
+    <div class="scene02-screen">
+
+      <!-- 왼쪽 텍스트 -->
+      <div class="scene02-text">
+
+        <h2>
+          예쁜 공간과<br>
+          살고 싶은 공간
+        </h2>
+
+        <p>
+          시각적으로 매력적인 공간과<br>
+          실제 생활에서 편안하고 만족스럽게<br>
+          느끼는 공간은 다를 수 있습니다.
+        </p>
+
+      </div>
+
+      <!-- 오른쪽 사진 두 장 -->
+      <div class="scene02-images">
+
+        <img
+          src="./images/scene02/space01.png"
+          class="scene02-photo photo01"
+          alt="첫 번째 인테리어 공간"
+        >
+
+        <img
+          src="./images/scene02/space02.png"
+          class="scene02-photo photo02"
+          alt="두 번째 인테리어 공간"
+        >
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ==================================
+       SCENE 03
+       INTERIOR STYLE ARCHIVE
+  ================================== -->
+
+  <section class="scene scene03" id="scene03">
+
+    <!-- 스타일별 배경 -->
+    <div
+      class="scene03-background"
+      id="scene03-background"
+    ></div>
+
+    <!-- 왼쪽 흐릿한 사진 -->
+    <img
+      id="scene03-prev-image"
+      class="scene03-preview scene03-preview-left"
+      alt="이전 스타일"
+    >
+
+    <!-- 중앙 대표 사진 -->
+    <img
+      id="scene03-main-image"
+      class="scene03-main-image"
+      alt="현재 선택된 인테리어"
+    >
+
+    <!-- 오른쪽 흐릿한 사진 -->
+    <img
+      id="scene03-next-image"
+      class="scene03-preview scene03-preview-right"
+      alt="다음 스타일"
+    >
+
+    <!-- 가장 오른쪽 사진 -->
+    <img
+      id="scene03-far-image"
+      class="scene03-preview scene03-preview-far"
+      alt="다른 스타일"
+    >
+
+    <!-- 왼쪽 화살표 -->
+    <button
+      id="scene03-prev"
+      class="scene03-arrow scene03-arrow-left"
+      type="button"
+      aria-label="이전 스타일"
+    >
+      &#10094;
+    </button>
+
+    <!-- 오른쪽 화살표 -->
+    <button
+      id="scene03-next"
+      class="scene03-arrow scene03-arrow-right"
+      type="button"
+      aria-label="다음 스타일"
+    >
+      &#10095;
+    </button>
+
+
+    <!-- 오른쪽 정보창 -->
+    <aside class="scene03-info">
+
+      <h2 id="scene03-name">
+        Minimal Interior
+      </h2>
+
+      <!-- 키워드 + 컬러 팔레트 -->
+      <div class="scene03-info-top">
+
+        <div
+          class="scene03-keywords"
+          id="scene03-keywords"
+        ></div>
+
+        <div
+          class="scene03-palette"
+          id="scene03-palette"
+        ></div>
+
+      </div>
+
+      <!-- 특징 3개 -->
+      <div
+        class="scene03-features"
+        id="scene03-features"
+      ></div>
+
+      <!-- 예시 이미지 묶음 -->
+      <div class="scene03-examples-wrap">
+
+        <img
+          id="scene03-examples"
+          class="scene03-examples"
+          alt="스타일별 참고 이미지"
+        >
+
+      </div>
+
+    </aside>
+
+    <!-- 스타일 번호 -->
+    <div class="scene03-count">
+      <span id="scene03-number">03</span> / 04
+    </div>
+
+    <!-- 이미지 오류 표시 -->
+    <p
+      id="scene03-error"
+      class="scene03-error"
+      hidden
+    ></p>
+
+  </section>
+
+
+  <!-- ==================================
+       SCENE 04
+       DIFFERENT ROOMS
+  ================================== -->
+
+  <section class="scene scene04" id="scene04">
+
+    <div class="scene04-screen">
+
+      <!-- 방 사진 3장을 겹쳐 놓는 영역 -->
+      <div class="scene04-gallery">
+
+        <!-- 첫 번째 방 -->
+        <img
+          src="./images/scene04/roomone.png"
+          class="scene04-room scene04-room1"
+          alt="따뜻하고 아늑한 인테리어 공간"
+        >
+
+        <!-- 두 번째 방 -->
+        <img
+          src="./images/scene04/roomtwo.png"
+          class="scene04-room scene04-room2"
+          alt="차갑고 현대적인 인테리어 공간"
+        >
+
+        <!-- 세 번째 방 -->
+        <img
+          src="./images/scene04/roomthree.png"
+          class="scene04-room scene04-room3"
+          alt="개성 있는 생활형 인테리어 공간"
+        >
+
+      </div>
+
+
+      <!-- 방에 관한 짧은 설명 -->
+      <div class="scene04-information">
+
+        <p class="scene04-category">
+          04 / ATMOSPHERE OF SPACE
+        </p>
+
+        <h2 id="scene04-title">
+          WARM & COZY
+        </h2>
+
+        <p id="scene04-description">
+          원목 가구와 따뜻한 조명,
+          부드러운 패브릭으로 만든 아늑한 공간
+        </p>
+
+      </div>
+
+
+      <!-- 방 번호 -->
+      <div class="scene04-counter">
+
+        <span id="scene04-number">
+          01
+        </span>
+
+        <span>/ 03</span>
+
+      </div>
+
+
+      <!-- 스크롤 안내 -->
+      <div class="scene04-scroll">
+        SCROLL TO EXPLORE ↓
+      </div>
+
+    </div>
+
+  </section>
+
+<!-- ==================================
+     SCENE 05
+     INTERIOR DETAILS
+================================== -->
+
+<section class="scene scene05" id="scene05">
+
+  <div class="scene05-layout">
+
+    <!-- 왼쪽: 인테리어 사진 3개 -->
+    <div class="scene05-gallery">
+
+      <!-- RETRO MAXIMALISM -->
+      <button
+        class="scene05-room is-active"
+        data-style="retro"
+        type="button"
+        aria-pressed="true"
+      >
+
+        <img
+          src="./images/scene05/retro.jpg"
+          alt="레트로 맥시멀리즘 인테리어"
+        >
+
+        <span class="scene05-room-title">
+          Retro Maximalism
+        </span>
+
+        <span class="scene05-room-description">
+          컬러와 패턴으로 개성 있는 공간
+        </span>
+
+      </button>
+
+
+      <!-- MODERN MINIMALISM -->
+      <button
+        class="scene05-room"
+        data-style="modern"
+        type="button"
+        aria-pressed="false"
+      >
+
+        <img
+          src="./images/scene05/modern.png"
+          alt="모던 미니멀리즘 인테리어"
+        >
+
+        <span class="scene05-room-title">
+          Modern Minimalism
+        </span>
+
+        <span class="scene05-room-description">
+          간결한 가구와 차분한 분위기
+        </span>
+
+      </button>
+
+
+      <!-- JAPANESE VINTAGE -->
+      <button
+        class="scene05-room"
+        data-style="japanese"
+        type="button"
+        aria-pressed="false"
+      >
+
+        <img
+          src="./images/scene05/japanese.png"
+          alt="재패니즈 빈티지 인테리어"
+        >
+
+        <span class="scene05-room-title">
+          Japanese Vintage
+        </span>
+
+        <span class="scene05-room-description">
+          빈티지 가구로 따뜻한 공간
+        </span>
+
+      </button>
+
+    </div>
+
+
+    <!-- 오른쪽: 소품 정보창 -->
+    <div class="scene05-panel">
+
+      <!-- 일러스트레이터에서 저장한 정보창 배경 -->
+      <img
+        src="./images/scene05/script.png"
+        class="scene05-panel-background"
+        alt=""
+      >
+
+      <!-- 소품 3개가 표시될 영역 -->
+      <div
+        class="scene05-details"
+        id="scene05-details"
+        aria-live="polite"
+      ></div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ==============================
+     SCENE 06
+     FURNITURE & LAYOUT
+============================== -->
+
+<section class="scene scene06" id="scene06">
+
+  <!-- 상단 제목 -->
+  <div class="scene06-header">
+
+    <h2>
+      Same space.<br>
+      <em>Different possibilities.</em>
+    </h2>
+
+    <p>
+      같은 크기와 구조의 공간이라도<br>
+      가구의 위치와 방향에 따라<br>
+      공간의 쓰임과 인상은 달라질 수 있습니다.
+    </p>
+
+  </div>
+
+
+  <!-- 하단 아코디언 메뉴 -->
+  <div class="scene06-menu">
+
+    <!-- 01 동선 -->
+    <div class="scene06-item">
+
+      <button
+        class="scene06-button"
+        type="button"
+        data-topic="movement"
+        aria-expanded="false"
+        aria-controls="scene06-answer1"
+      >
+        <span class="scene06-number">01</span>
+
+        <span class="scene06-name">
+          MOVEMENT
+        </span>
+
+        <span class="scene06-korean">
+          동선
+        </span>
+
+        <span class="scene06-plus">+</span>
+      </button>
+
+      <div
+        class="scene06-answer"
+        id="scene06-answer1"
+        aria-hidden="true"
+      >
+        <div class="scene06-answer-inner">
+
+          <h3>배치는 공간의 동선을 만든다.</h3>
+
+          <p>
+            침대와 책상, 수납 가구의 위치에 따라
+            사람이 이동하는 경로가 달라집니다.
+          </p>
+
+          <p>
+            출입구와 자주 지나는 통로를 확보하는
+            배치는 공간을 보다 편리하게 사용하는
+            중요한 기준이 됩니다.
+          </p>
+
+        </div>
+      </div>
+
+    </div>
+
+
+    <!-- 02 공간의 쓰임 -->
+    <div class="scene06-item">
+
+      <button
+        class="scene06-button"
+        type="button"
+        data-topic="function"
+        aria-expanded="false"
+        aria-controls="scene06-answer2"
+      >
+        <span class="scene06-number">02</span>
+
+        <span class="scene06-name">
+          FUNCTION
+        </span>
+
+        <span class="scene06-korean">
+          공간의 쓰임
+        </span>
+
+        <span class="scene06-plus">+</span>
+      </button>
+
+      <div
+        class="scene06-answer"
+        id="scene06-answer2"
+        aria-hidden="true"
+      >
+        <div class="scene06-answer-inner">
+
+          <h3>가구의 위치는 공간의 쓰임을 바꾼다.</h3>
+
+          <p>
+            같은 책상이라도 창가에 배치하면
+            자연광을 활용하는 작업 공간이 되고,
+            벽면에 놓으면 방 중앙을 다른 활동을
+            위한 공간으로 남겨 둘 수 있습니다.
+          </p>
+
+          <p>
+            가구의 위치는 공간에서 이루어지는
+            활동과 활용 방식에 영향을 줍니다.
+          </p>
+
+        </div>
+      </div>
+
+    </div>
+
+
+    <!-- 03 시각적 인상 -->
+    <div class="scene06-item">
+
+      <button
+        class="scene06-button"
+        type="button"
+        data-topic="perception"
+        aria-expanded="false"
+        aria-controls="scene06-answer3"
+      >
+        <span class="scene06-number">03</span>
+
+        <span class="scene06-name">
+          PERCEPTION
+        </span>
+
+        <span class="scene06-korean">
+          시각적 인상
+        </span>
+
+        <span class="scene06-plus">+</span>
+      </button>
+
+      <div
+        class="scene06-answer"
+        id="scene06-answer3"
+        aria-hidden="true"
+      >
+        <div class="scene06-answer-inner">
+
+          <h3>배치는 공간의 인상을 바꾼다.</h3>
+
+          <p>
+            가구를 한쪽에 모으거나 분산하는 방식,
+            가구 사이의 거리와 높이는 공간의
+            균형과 분위기에 영향을 줍니다.
+          </p>
+
+          <p>
+            같은 크기의 방이라도 가구의 구성과
+            여백에 따라 시각적인 인상은
+            달라질 수 있습니다.
+          </p>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ==================================
+     SCENE 07
+     SAME SPACE, DIFFERENT INTERIOR
+================================== -->
+
+<section class="scene scene07" id="scene07">
+
+  <!-- 스타일에 따라 달라지는 배경 -->
+  <img
+    class="scene07-background"
+    id="scene07-background"
+    src="./images/scene07/a_bg.png"
+    alt=""
+  >
+
+  <div class="scene07-layout">
+
+    <!-- 왼쪽 A / B / C 선택 -->
+    <nav class="scene07-sidebar" aria-label="인테리어 스타일 선택">
+
+      <button
+        type="button"
+        class="scene07-tab is-active"
+        data-style="a"
+        aria-pressed="true"
+        aria-label="A Minimal Natural"
+      >
+        <span class="scene07-tab-letter">A.</span>
+        <span class="scene07-tab-name">Minimal Natural</span>
+      </button>
+
+      <button
+        type="button"
+        class="scene07-tab"
+        data-style="b"
+        aria-pressed="false"
+        aria-label="B Industrial Studio"
+      >
+        <span class="scene07-tab-letter">B.</span>
+        <span class="scene07-tab-name">Industrial Studio</span>
+      </button>
+
+      <button
+        type="button"
+        class="scene07-tab"
+        data-style="c"
+        aria-pressed="false"
+        aria-label="C Retro Eclectic"
+      >
+        <span class="scene07-tab-letter">C.</span>
+        <span class="scene07-tab-name">Retro Eclectic</span>
+      </button>
+
+    </nav>
+
+
+    <!-- 오른쪽 전체 콘텐츠 -->
+    <div class="scene07-content">
+
+      <!-- 상단 한 줄 제목 -->
+      <h2 class="scene07-headline" id="scene07-headline">
+        자연 소재와 식물로 꾸민 편안한 휴식 공간
+      </h2>
+
+
+      <!-- 중앙 사진 2장 -->
+      <div class="scene07-gallery">
+
+        <!-- 위에서 내려다본 사진 -->
+        <img
+          id="scene07-top"
+          src="./images/scene07/a_top.png"
+          alt="Minimal Natural 위에서 내려다본 방"
+        >
+
+        <!-- 정면 사진 -->
+        <img
+          id="scene07-front"
+          src="./images/scene07/a_front.png"
+          alt="Minimal Natural 정면에서 본 방"
+        >
+
+      </div>
+
+
+      <!-- 하단 3개 정보 영역 -->
+      <div class="scene07-info">
+
+        <!-- 01 MOOD -->
+        <div class="scene07-mood">
+          <h3>01 Mood</h3>
+
+          <p id="scene07-mood-text">
+            따뜻함 · 편안함 · 자연스러움
+          </p>
+        </div>
+
+
+        <!-- 02 PALETTE -->
+        <div class="scene07-palette-section">
+
+          <h3>02 PALETTE</h3>
+
+          <div
+            class="scene07-palette"
+            id="scene07-palette"
+          ></div>
+
+        </div>
+
+
+        <!-- 03 DETAILS -->
+        <div class="scene07-details-section">
+
+          <h3>03 DETAILS</h3>
+
+          <div
+            class="scene07-details"
+            id="scene07-details"
+          ></div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ==================================
+     SCENE 08
+     CLOSING
+================================== -->
+
+<section class="scene scene08" id="scene08">
+
+  <div class="scene08-screen">
+
+    <!-- 실제 방 사진 -->
+    <img
+      class="scene08-photo"
+      src="./images/scene08/bg.png"
+      alt="실제 나의 방"
+    >
+
+    <!-- 사진 위 검은색 반투명 레이어 -->
+    <div class="scene08-overlay"></div>
+
+    <!-- 마지막 문구 -->
+    <div class="scene08-message">
+
+      <h2>
+        하나의 공간,<br>
+        무한한 가능성.
+      </h2>
+
+    </div>
+
+    <!-- 처음으로 돌아가기 -->
+    <button
+      class="scene08-back"
+      id="scene08-back"
+      type="button"
+    >
+      처음으로 돌아가기 ↑
+    </button>
+
+  </div>
+
+</section>
+
+</main>
+
+</body>
+</html>
