@@ -1524,3 +1524,1413 @@ updateAllScenes();
   updateScene08();
 
 })();
+
+/* =========================================
+   SCENE 07-1 / MY SPACE
+   가구 7종 × 색상 3종 (총 21개 PNG)
+   배치 · 이동 · 회전 · 색상 · 크기 · 조명
+========================================= */
+
+(() => {
+  const scene = document.getElementById("scene07-1");
+  if (!scene) return;
+
+  const $ = (selector) => scene.querySelector(selector);
+  const imageFolder = "./images/scene07-1/";
+
+
+  // =========================================
+  // 1. 가구 7종 / 색상별 PNG 연결
+  // =========================================
+
+  const furniture = [
+    {
+      type: "bed",
+      name: "침대",
+      group: "bed",
+      w: 24,
+      h: 35,
+      variants: [
+        {
+          id: "beige",
+          label: "베이지",
+          color: "#d8c4a7",
+          file: "bed_beige.png"
+        },
+        {
+          id: "olive",
+          label: "올리브",
+          color: "#89916f",
+          file: "bed_olive.png"
+        },
+        {
+          id: "blue",
+          label: "블루",
+          color: "#8ba7c6",
+          file: "bed_blue.png"
+        }
+      ]
+    },
+
+    {
+      type: "desk",
+      name: "책상",
+      group: "desk",
+      w: 34,
+      h: 19,
+      variants: [
+        {
+          id: "lightwood",
+          label: "밝은 우드",
+          color: "#e5c6a0",
+          file: "desk_lightwood.png"
+        },
+        {
+          id: "walnut",
+          label: "월넛",
+          color: "#75513c",
+          file: "desk_walnut.png"
+        },
+        {
+          id: "white",
+          label: "화이트",
+          color: "#f1f0e9",
+          file: "desk_white.png"
+        }
+      ]
+    },
+
+    {
+      type: "chair",
+      name: "의자",
+      group: "chair",
+      w: 18,
+      h: 19,
+      variants: [
+        {
+          id: "cream",
+          label: "크림",
+          color: "#e9e2d7",
+          file: "chair_cream.png"
+        },
+        {
+          id: "brown",
+          label: "브라운",
+          color: "#87664f",
+          file: "chair_brown.png"
+        },
+        {
+          id: "gray",
+          label: "그레이",
+          color: "#9c9c9c",
+          file: "chair_gray.png"
+        }
+      ]
+    },
+
+    {
+      type: "sofa",
+      name: "소파",
+      group: "sofa",
+      w: 36,
+      h: 23,
+      variants: [
+        {
+          id: "ivory",
+          label: "아이보리",
+          color: "#e8ded0",
+          file: "sofa_ivory.png"
+        },
+        {
+          id: "khaki",
+          label: "카키",
+          color: "#898d6c",
+          file: "sofa_khaki.png"
+        },
+        {
+          id: "terracotta",
+          label: "테라코타",
+          color: "#b76c51",
+          file: "sofa_terracotta.png"
+        }
+      ]
+    },
+
+    // 식물 - 화분 색상 3종
+    {
+      type: "plant",
+      name: "식물",
+      group: "other",
+      w: 18,
+      h: 18,
+      variants: [
+        {
+          id: "cream",
+          label: "크림 화분",
+          color: "#e9e0cd",
+          file: "plant_cream.png"
+        },
+        {
+          id: "gray",
+          label: "그레이 화분",
+          color: "#9b9d9c",
+          file: "plant_gray.png"
+        },
+        {
+          id: "terracotta",
+          label: "테라코타 화분",
+          color: "#bd795a",
+          file: "plant_terracotta.png"
+        }
+      ]
+    },
+
+    // 러그 - 색상 3종
+    {
+      type: "rug",
+      name: "러그",
+      group: "other",
+      w: 41,
+      h: 29,
+      variants: [
+        {
+          id: "beige",
+          label: "베이지",
+          color: "#ddcbb2",
+          file: "rug_beige.png"
+        },
+        {
+          id: "olive",
+          label: "올리브",
+          color: "#8c936e",
+          file: "rug_olive.png"
+        },
+        {
+          id: "blue",
+          label: "블루",
+          color: "#91abc0",
+          file: "rug_blue.png"
+        }
+      ]
+    },
+
+    // 수납장 - 색상 3종
+    {
+      type: "cabinet",
+      name: "수납장",
+      group: "other",
+      w: 29,
+      h: 17,
+      variants: [
+        {
+          id: "lightwood",
+          label: "밝은 우드",
+          color: "#dfbd94",
+          file: "cabinet_lightwood.png"
+        },
+        {
+          id: "walnut",
+          label: "월넛",
+          color: "#73503b",
+          file: "cabinet_walnut.png"
+        },
+        {
+          id: "white",
+          label: "화이트",
+          color: "#eeede8",
+          file: "cabinet_white.png"
+        }
+      ]
+    }
+  ];
+
+
+  // =========================================
+  // 2. 기본 설정
+  // =========================================
+
+  const furnitureByType = Object.fromEntries(
+    furniture.map((entry) => [entry.type, entry])
+  );
+
+  const floorColors = [
+    "#f7f5f1",
+    "#ecd9bc",
+    "#c9cac9",
+    "#99775e"
+  ];
+
+  const lightColors = {
+    warm: {
+      color: "#ffd29c",
+      opacity: 0.21
+    },
+
+    neutral: {
+      color: "#fff4df",
+      opacity: 0.12
+    },
+
+    cool: {
+      color: "#c6dfff",
+      opacity: 0.20
+    }
+  };
+
+
+  // =========================================
+  // 3. HTML 요소 가져오기
+  // =========================================
+
+  const room = $("#ms-room");
+  const itemLayer = $("#ms-items");
+  const catalog = $("#ms-catalog");
+
+  const colors = $("#ms-colors");
+  const sizeInput = $("#ms-size");
+  const sizeValue = $("#ms-size-value");
+
+  const selectedName = $("#ms-selected-name");
+
+  const brightnessInput = $("#ms-brightness");
+  const brightnessValue = $("#ms-brightness-value");
+
+
+  // =========================================
+  // 4. 현재 상태
+  // =========================================
+
+  let items = [];
+  let selectedId = null;
+  let nextId = 1;
+
+  let floorIndex = 0;
+  let temperature = "warm";
+  let brightness = 80;
+  let zoom = 100;
+
+  let currentFilter = "all";
+
+  let history = [];
+  let historyIndex = -1;
+
+  let libraryDrag = null;
+  let furnitureDrag = null;
+  let dragGhost = null;
+
+
+  const clamp = (value, min, max) =>
+    Math.min(max, Math.max(min, value));
+
+  const selectedItem = () =>
+    items.find((item) => item.id === selectedId);
+
+  const getDefinition = (item) =>
+    furnitureByType[item.type];
+
+
+  // =========================================
+  // 5. 가구 이미지 표시
+  // =========================================
+
+  function imageMarkup(type, variantId) {
+
+    const definition = furnitureByType[type];
+
+    const variant =
+      definition.variants.find(
+        (v) => v.id === variantId
+      ) || definition.variants[0];
+
+    return `
+      <img
+        src="${imageFolder}${variant.file}"
+        alt=""
+        draggable="false"
+      >
+    `;
+
+  }
+
+
+  // =========================================
+  // 6. 가구가 방 밖으로 나가지 않도록
+  // =========================================
+
+  function keepInside(item, x, y) {
+
+    const def = getDefinition(item);
+
+    const isQuarterTurn =
+      item.rotation % 180 !== 0;
+
+    const width =
+      (isQuarterTurn ? def.h : def.w)
+      * item.scale / 100;
+
+    const height =
+      (isQuarterTurn ? def.w : def.h)
+      * item.scale / 100;
+
+    return {
+      x: clamp(x, width / 2, 100 - width / 2),
+      y: clamp(y, height / 2, 100 - height / 2)
+    };
+
+  }
+
+
+  function pointInRoom(clientX, clientY) {
+
+    const r = itemLayer.getBoundingClientRect();
+
+    return (
+      clientX >= r.left &&
+      clientX <= r.right &&
+      clientY >= r.top &&
+      clientY <= r.bottom
+    );
+
+  }
+
+
+  function toRoomPercent(clientX, clientY) {
+
+    const r = itemLayer.getBoundingClientRect();
+
+    return {
+      x: (clientX - r.left) / r.width * 100,
+      y: (clientY - r.top) / r.height * 100
+    };
+
+  }
+
+
+  // =========================================
+  // 7. 왼쪽 가구 목록 생성
+  // =========================================
+
+  function renderCatalog() {
+
+    catalog.innerHTML = "";
+
+    furniture
+      .filter(
+        (def) =>
+          currentFilter === "all" ||
+          def.group === currentFilter
+      )
+      .forEach((def) => {
+
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "ms-product";
+
+        button.dataset.type = def.type;
+
+        button.setAttribute(
+          "aria-label",
+          `${def.name} 추가`
+        );
+
+        // 대표 색상 하나씩만 표시
+        button.innerHTML = `
+          <span class="ms-product-picture">
+            ${imageMarkup(def.type)}
+          </span>
+
+          <span class="ms-product-name">
+            ${def.name}
+          </span>
+        `;
+
+
+        // 가구 드래그 시작
+        button.addEventListener("pointerdown", (event) => {
+
+          if (event.button !== 0) return;
+
+          event.preventDefault();
+
+          libraryDrag = {
+            pointerId: event.pointerId,
+            type: def.type,
+            x: event.clientX,
+            y: event.clientY,
+            moved: false
+          };
+
+        });
+
+
+        // 키보드 Enter / Space로 가구 추가
+        button.addEventListener("click", (event) => {
+
+          if (event.detail === 0) {
+            addItem(def.type, 50, 50);
+          }
+
+        });
+
+
+        catalog.appendChild(button);
+
+      });
+
+  }
+
+
+  // =========================================
+  // 8. 가구 추가
+  // =========================================
+
+  function addItem(type, x, y) {
+
+    const def = furnitureByType[type];
+
+    const item = {
+      id: nextId++,
+
+      type,
+
+      variant: def.variants[0].id,
+
+      x,
+      y,
+
+      rotation: 0,
+      scale: 100
+    };
+
+
+    // 방 안으로 위치 제한
+    Object.assign(
+      item,
+      keepInside(item, x, y)
+    );
+
+    items.push(item);
+
+    selectedId = item.id;
+
+    renderPieces();
+    renderInspector();
+    commit();
+
+  }
+
+
+  // =========================================
+  // 9. 중앙 방에 가구 표시
+  // =========================================
+
+  function renderPieces() {
+
+    itemLayer.innerHTML = "";
+
+    // 러그는 다른 가구 아래쪽에 배치
+    const ordered = [...items].sort(
+      (a, b) =>
+        Number(a.type !== "rug") -
+        Number(b.type !== "rug")
+    );
+
+    ordered.forEach((item) => {
+
+      const def = getDefinition(item);
+
+      const button = document.createElement("button");
+
+      button.type = "button";
+
+      button.className =
+        "ms-piece" +
+        (
+          selectedId === item.id
+            ? " ms-selected"
+            : ""
+        );
+
+      button.dataset.id = item.id;
+      button.dataset.type = item.type;
+
+      button.style.left = item.x + "%";
+      button.style.top = item.y + "%";
+
+      button.style.width =
+        (def.w * item.scale / 100) + "%";
+
+      button.style.height =
+        (def.h * item.scale / 100) + "%";
+
+      button.style.setProperty(
+        "--ms-rotation",
+        item.rotation + "deg"
+      );
+
+
+      // 선택 상태와 관계없이 러그는 아래
+      button.style.setProperty(
+        "z-index",
+        item.type === "rug" ? "1" : "3",
+        item.type === "rug" ? "important" : ""
+      );
+
+
+      button.setAttribute(
+        "aria-label",
+        `${def.name} 선택 및 이동`
+      );
+
+
+      // 색상에 맞는 PNG 표시
+      button.innerHTML = `
+        <span class="ms-piece-visual">
+          ${imageMarkup(item.type, item.variant)}
+        </span>
+      `;
+
+      itemLayer.appendChild(button);
+
+    });
+
+  }
+
+
+  // =========================================
+  // 10. 선택한 가구 강조
+  // =========================================
+
+  function refreshSelection() {
+
+    itemLayer
+      .querySelectorAll(".ms-piece")
+      .forEach((piece) => {
+
+        piece.classList.toggle(
+          "ms-selected",
+          Number(piece.dataset.id) === selectedId
+        );
+
+      });
+
+  }
+
+
+  // =========================================
+  // 11. 오른쪽 가구 편집 패널
+  // =========================================
+
+  function renderInspector() {
+
+    const item = selectedItem();
+
+    const enabled = Boolean(item);
+
+
+    // 선택한 가구 이름
+    selectedName.textContent = enabled
+      ? `${getDefinition(item).name} 선택됨`
+      : "가구를 선택해 주세요.";
+
+
+    // 버튼 활성화
+    $("#ms-rotate-left").disabled = !enabled;
+    $("#ms-rotate-right").disabled = !enabled;
+    $("#ms-delete").disabled = !enabled;
+
+    sizeInput.disabled = !enabled;
+
+    sizeInput.value = item?.scale ?? 100;
+
+    sizeValue.textContent =
+      (item?.scale ?? 100) + "%";
+
+
+    // 색상 버튼 생성
+    colors.innerHTML = "";
+
+
+    if (!item) {
+
+      colors.innerHTML = `
+        <span class="ms-muted">
+          가구를 선택하면 색상이 표시됩니다.
+        </span>
+      `;
+
+    } else {
+
+      getDefinition(item).variants.forEach((variant) => {
+
+        const button = document.createElement("button");
+
+        button.type = "button";
+
+        button.className =
+          "ms-color-button" +
+          (
+            item.variant === variant.id
+              ? " is-active"
+              : ""
+          );
+
+        button.title = variant.label;
+
+        button.setAttribute(
+          "aria-label",
+          variant.label
+        );
+
+        button.setAttribute(
+          "aria-pressed",
+          String(item.variant === variant.id)
+        );
+
+        button.style.setProperty(
+          "--ms-color",
+          variant.color
+        );
+
+
+        // 색상 변경 클릭
+        button.addEventListener("click", () => {
+
+          const current = selectedItem();
+
+          if (!current) return;
+
+          if (current.variant === variant.id) return;
+
+          current.variant = variant.id;
+
+          renderPieces();
+          renderInspector();
+          commit();
+
+        });
+
+
+        colors.appendChild(button);
+
+      });
+
+    }
+
+
+    // 실행 취소 / 다시 실행 상태
+    $("#ms-undo").disabled = historyIndex <= 0;
+
+    $("#ms-redo").disabled =
+      historyIndex >= history.length - 1;
+
+  }
+
+
+  // =========================================
+  // 12. 바닥 색상 / 조명 설정
+  // =========================================
+
+  function renderRoomSettings() {
+
+    // 바닥 색상
+    room.style.setProperty(
+      "--ms-floor",
+      floorColors[floorIndex]
+    );
+
+
+    // 조명 색온도
+    const light = lightColors[temperature];
+
+    $("#ms-light-overlay").style.background = `
+      radial-gradient(
+        ellipse at 52% 8%,
+        ${light.color} 0%,
+        ${light.color}99 40%,
+        transparent 90%
+      )
+    `;
+
+    $("#ms-light-overlay").style.opacity =
+      String(light.opacity);
+
+
+    // 밝기
+    $("#ms-dark-overlay").style.opacity =
+      String(
+        (100 - brightness) / 100 * 0.72
+      );
+
+
+    brightnessInput.value = brightness;
+
+    brightnessValue.textContent =
+      brightness + "%";
+
+
+    // 선택된 조명 버튼 강조
+    scene
+      .querySelectorAll("[data-temperature]")
+      .forEach((button) => {
+
+        const isActive =
+          button.dataset.temperature === temperature;
+
+        button.classList.toggle(
+          "is-active",
+          isActive
+        );
+
+        button.setAttribute(
+          "aria-pressed",
+          String(isActive)
+        );
+
+      });
+
+
+    // 선택된 바닥 버튼 강조
+    scene
+      .querySelectorAll("[data-floor]")
+      .forEach((button) => {
+
+        button.classList.toggle(
+          "is-active",
+          Number(button.dataset.floor) === floorIndex
+        );
+
+      });
+
+  }
+
+
+  function renderAll() {
+
+    renderPieces();
+    renderRoomSettings();
+    renderInspector();
+
+  }
+
+
+  // =========================================
+  // 13. 실행 취소 / 다시 실행
+  // =========================================
+
+  function serialize() {
+
+    return JSON.stringify({
+      items,
+      floorIndex,
+      temperature,
+      brightness,
+      nextId
+    });
+
+  }
+
+
+  function commit() {
+
+    const snapshot = serialize();
+
+    if (history[historyIndex] === snapshot) return;
+
+    history = history.slice(
+      0,
+      historyIndex + 1
+    );
+
+    history.push(snapshot);
+
+    historyIndex = history.length - 1;
+
+    renderHistoryButtons();
+
+  }
+
+
+  function renderHistoryButtons() {
+
+    $("#ms-undo").disabled = historyIndex <= 0;
+
+    $("#ms-redo").disabled =
+      historyIndex >= history.length - 1;
+
+  }
+
+
+  function restore(index) {
+
+    if (index < 0 || index >= history.length) return;
+
+    historyIndex = index;
+
+    const snapshot = JSON.parse(history[index]);
+
+    items = snapshot.items;
+    floorIndex = snapshot.floorIndex;
+    temperature = snapshot.temperature;
+    brightness = snapshot.brightness;
+    nextId = snapshot.nextId;
+
+    selectedId = null;
+
+    renderAll();
+
+  }
+
+
+  // =========================================
+  // 14. 왼쪽 목록에서 가구 드래그
+  // =========================================
+
+  function showGhost(type, x, y) {
+
+    if (!dragGhost) {
+
+      dragGhost = document.createElement("div");
+
+      dragGhost.className = "ms-drag-ghost";
+
+      dragGhost.innerHTML = imageMarkup(type);
+
+      document.body.appendChild(dragGhost);
+
+    }
+
+    dragGhost.style.left = x + "px";
+    dragGhost.style.top = y + "px";
+
+    room.classList.toggle(
+      "ms-drop-target",
+      pointInRoom(x, y)
+    );
+
+  }
+
+
+  function removeGhost() {
+
+    dragGhost?.remove();
+
+    dragGhost = null;
+
+    room.classList.remove("ms-drop-target");
+
+  }
+
+
+  // =========================================
+  // 15. 중앙 방에서 가구 드래그
+  // =========================================
+
+  itemLayer.addEventListener("pointerdown", (event) => {
+
+    const button = event.target.closest(".ms-piece");
+
+    if (!button || event.button !== 0) return;
+
+    event.preventDefault();
+    event.stopPropagation();
+
+    selectedId = Number(button.dataset.id);
+
+    refreshSelection();
+    renderInspector();
+
+    const item = selectedItem();
+
+    furnitureDrag = {
+
+      pointerId: event.pointerId,
+
+      id: item.id,
+
+      x: event.clientX,
+      y: event.clientY,
+
+      originX: item.x,
+      originY: item.y,
+
+      moved: false,
+      element: button
+
+    };
+
+    button.classList.add("ms-grabbing");
+
+  });
+
+
+  // 빈 바닥 선택 시 가구 선택 해제
+  room.addEventListener("pointerdown", (event) => {
+
+    if (event.target.closest(".ms-piece")) return;
+
+    selectedId = null;
+
+    refreshSelection();
+    renderInspector();
+
+  });
+
+
+  // =========================================
+  // 16. 마우스 이동 이벤트
+  // =========================================
+
+  window.addEventListener(
+    "pointermove",
+    (event) => {
+
+      // 왼쪽 목록에서 드래그
+      if (
+        libraryDrag?.pointerId === event.pointerId
+      ) {
+
+        const distance = Math.hypot(
+          event.clientX - libraryDrag.x,
+          event.clientY - libraryDrag.y
+        );
+
+        if (distance > 7) {
+          libraryDrag.moved = true;
+        }
+
+        if (libraryDrag.moved) {
+
+          showGhost(
+            libraryDrag.type,
+            event.clientX,
+            event.clientY
+          );
+
+        }
+
+      }
+
+
+      // 방 안에서 가구 이동
+      if (
+        furnitureDrag?.pointerId === event.pointerId
+      ) {
+
+        const drag = furnitureDrag;
+
+        const item = items.find(
+          (entry) => entry.id === drag.id
+        );
+
+        if (!item) return;
+
+        const bounds =
+          itemLayer.getBoundingClientRect();
+
+        const deltaX =
+          (event.clientX - drag.x) /
+          bounds.width * 100;
+
+        const deltaY =
+          (event.clientY - drag.y) /
+          bounds.height * 100;
+
+
+        if (
+          Math.hypot(deltaX, deltaY) > 0.4
+        ) {
+          drag.moved = true;
+        }
+
+
+        const next = keepInside(
+          item,
+          drag.originX + deltaX,
+          drag.originY + deltaY
+        );
+
+
+        item.x = next.x;
+        item.y = next.y;
+
+        drag.element.style.left =
+          next.x + "%";
+
+        drag.element.style.top =
+          next.y + "%";
+
+      }
+
+    },
+    { passive: true }
+  );
+
+
+  // =========================================
+  // 17. 마우스를 놓았을 때
+  // =========================================
+
+  window.addEventListener("pointerup", (event) => {
+
+    // 왼쪽 목록에서 가져온 가구
+    if (
+      libraryDrag?.pointerId === event.pointerId
+    ) {
+
+      const drag = libraryDrag;
+
+
+      // 클릭만 했으면 방 중앙에 추가
+      if (!drag.moved) {
+
+        const offset = items.length % 3;
+
+        addItem(
+          drag.type,
+          44 + offset * 6,
+          38 + offset * 6
+        );
+
+      } else if (
+        pointInRoom(event.clientX, event.clientY)
+      ) {
+
+        // 드래그한 위치에 추가
+        const point = toRoomPercent(
+          event.clientX,
+          event.clientY
+        );
+
+        addItem(
+          drag.type,
+          point.x,
+          point.y
+        );
+
+      }
+
+
+      libraryDrag = null;
+
+      removeGhost();
+
+    }
+
+
+    // 중앙 방의 가구 이동 종료
+    if (
+      furnitureDrag?.pointerId === event.pointerId
+    ) {
+
+      furnitureDrag.element.classList.remove(
+        "ms-grabbing"
+      );
+
+      if (furnitureDrag.moved) {
+        commit();
+      }
+
+      furnitureDrag = null;
+
+    }
+
+  });
+
+
+  // 드래그 취소
+  window.addEventListener("pointercancel", () => {
+
+    if (furnitureDrag?.moved) {
+      commit();
+    }
+
+    libraryDrag = null;
+    furnitureDrag = null;
+
+    removeGhost();
+    renderPieces();
+
+  });
+
+
+  // =========================================
+  // 18. 가구 목록 필터
+  // =========================================
+
+  $("#ms-filters").addEventListener("click", (event) => {
+
+    const button = event.target.closest(
+      "[data-filter]"
+    );
+
+    if (!button) return;
+
+    currentFilter = button.dataset.filter;
+
+
+    scene
+      .querySelectorAll("[data-filter]")
+      .forEach((filterButton) => {
+
+        filterButton.classList.toggle(
+          "is-active",
+          filterButton === button
+        );
+
+      });
+
+
+    renderCatalog();
+
+  });
+
+
+  // =========================================
+  // 19. 가구 90도 회전
+  // =========================================
+
+  function rotate(degrees) {
+
+    const item = selectedItem();
+
+    if (!item) return;
+
+    item.rotation =
+      (item.rotation + degrees + 360) % 360;
+
+
+    Object.assign(
+      item,
+      keepInside(item, item.x, item.y)
+    );
+
+    renderPieces();
+    commit();
+
+  }
+
+
+  $("#ms-rotate-left").addEventListener(
+    "click",
+    () => rotate(-90)
+  );
+
+  $("#ms-rotate-right").addEventListener(
+    "click",
+    () => rotate(90)
+  );
+
+
+  // =========================================
+  // 20. 가구 크기 변경
+  // =========================================
+
+  sizeInput.addEventListener("input", () => {
+
+    const item = selectedItem();
+
+    if (!item) return;
+
+    item.scale = Number(sizeInput.value);
+
+
+    Object.assign(
+      item,
+      keepInside(item, item.x, item.y)
+    );
+
+
+    sizeValue.textContent =
+      item.scale + "%";
+
+    renderPieces();
+
+  });
+
+
+  sizeInput.addEventListener("change", commit);
+
+
+  // =========================================
+  // 21. 선택한 가구 삭제
+  // =========================================
+
+  $("#ms-delete").addEventListener("click", () => {
+
+    if (selectedId === null) return;
+
+    items = items.filter(
+      (item) => item.id !== selectedId
+    );
+
+    selectedId = null;
+
+    renderPieces();
+    renderInspector();
+    commit();
+
+  });
+
+
+  // =========================================
+  // 22. 전체 초기화
+  // =========================================
+
+  $("#ms-reset").addEventListener("click", () => {
+
+    items = [];
+    selectedId = null;
+    nextId = 1;
+
+    floorIndex = 0;
+    temperature = "warm";
+    brightness = 80;
+    zoom = 100;
+
+    renderAll();
+    updateZoom();
+    commit();
+
+  });
+
+
+  // =========================================
+  // 23. 실행 취소 / 다시 실행
+  // =========================================
+
+  $("#ms-undo").addEventListener("click", () => {
+
+    restore(historyIndex - 1);
+
+  });
+
+
+  $("#ms-redo").addEventListener("click", () => {
+
+    restore(historyIndex + 1);
+
+  });
+
+
+  // =========================================
+  // 24. 조명 색온도 변경
+  // =========================================
+
+  $("#ms-temperatures").addEventListener(
+    "click",
+    (event) => {
+
+      const button = event.target.closest(
+        "[data-temperature]"
+      );
+
+      if (!button) return;
+
+      temperature = button.dataset.temperature;
+
+      renderRoomSettings();
+      commit();
+
+    }
+  );
+
+
+  // =========================================
+  // 25. 조명 밝기 변경
+  // =========================================
+
+  brightnessInput.addEventListener("input", () => {
+
+    brightness = Number(
+      brightnessInput.value
+    );
+
+    renderRoomSettings();
+
+  });
+
+
+  brightnessInput.addEventListener(
+    "change",
+    commit
+  );
+
+
+  // =========================================
+  // 26. 바닥 색상 변경
+  // =========================================
+
+  $("#ms-floors").addEventListener("click", (event) => {
+
+    const button = event.target.closest(
+      "[data-floor]"
+    );
+
+    if (!button) return;
+
+    floorIndex = Number(button.dataset.floor);
+
+    renderRoomSettings();
+    commit();
+
+  });
+
+
+  // =========================================
+  // 27. 방 도면 확대 / 축소
+  // =========================================
+
+  function updateZoom() {
+
+    room.style.width = zoom + "%";
+
+    $("#ms-zoom-label").textContent =
+      zoom + "%";
+
+    $("#ms-zoom-out").disabled =
+      zoom <= 80;
+
+    $("#ms-zoom-in").disabled =
+      zoom >= 120;
+
+  }
+
+
+  $("#ms-zoom-out").addEventListener("click", () => {
+
+    zoom = clamp(
+      zoom - 10,
+      80,
+      120
+    );
+
+    updateZoom();
+
+  });
+
+
+  $("#ms-zoom-in").addEventListener("click", () => {
+
+    zoom = clamp(
+      zoom + 10,
+      80,
+      120
+    );
+
+    updateZoom();
+
+  });
+
+
+  // =========================================
+  // 28. 첫 화면 실행
+  // =========================================
+
+  renderCatalog();
+  renderAll();
+  commit();
+  updateZoom();
+
+})();

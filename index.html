@@ -740,6 +740,398 @@
 </section>
 
 <!-- ==================================
+     SCENE 07-1 / MY SPACE
+================================== -->
+
+<section class="scene scene07-1" id="scene07-1" aria-labelledby="ms-title">
+
+  <div class="ms-container">
+
+    <!-- 제목 -->
+    <header class="ms-heading">
+      <h2 id="ms-title">MY SPACE</h2>
+
+      <span class="ms-heading-divider" aria-hidden="true"></span>
+
+      <div>
+        <h3>나만의 공간을 꾸며보세요.</h3>
+        <p>
+          가구를 배치하고, 색상과 크기, 조명까지 조절해 보세요.
+        </p>
+      </div>
+    </header>
+
+
+    <div class="ms-layout">
+
+      <!-- =========================
+           왼쪽: 가구 목록
+      ========================= -->
+
+      <aside class="ms-panel ms-library" aria-label="가구 목록">
+
+        <div class="ms-panel-heading">
+          <h3>가구 목록 <small>FURNITURE</small></h3>
+        </div>
+
+        <div class="ms-filters" id="ms-filters" aria-label="가구 분류">
+          <button type="button" class="is-active" data-filter="all">전체</button>
+          <button type="button" data-filter="bed">침대</button>
+          <button type="button" data-filter="desk">책상</button>
+          <button type="button" data-filter="chair">의자</button>
+          <button type="button" data-filter="sofa">소파</button>
+          <button type="button" data-filter="other">기타</button>
+        </div>
+
+        <!-- 가구 목록은 JavaScript에서 생성 -->
+        <div class="ms-catalog" id="ms-catalog"></div>
+
+        <p class="ms-library-hint">
+          가구를 방으로 끌어다 놓거나 클릭해서 추가하세요.
+        </p>
+
+      </aside>
+
+
+      <!-- =========================
+           중앙: 방 도면
+      ========================= -->
+
+      <div class="ms-center">
+
+        <div class="ms-room-area" id="ms-room-area">
+
+          <div
+            class="ms-room"
+            id="ms-room"
+            aria-label="가구를 배치할 방 도면"
+          >
+
+            <!-- 배치한 가구 -->
+            <div class="ms-items" id="ms-items"></div>
+
+            <!-- 조명 효과 -->
+            <div
+              class="ms-light-overlay"
+              id="ms-light-overlay"
+            ></div>
+
+            <div
+              class="ms-dark-overlay"
+              id="ms-dark-overlay"
+            ></div>
+
+
+            <!-- 창문 -->
+            <div class="ms-window" aria-hidden="true">
+
+              <span class="ms-curtain ms-curtain-left"></span>
+
+              <span class="ms-window-glass"></span>
+
+              <span class="ms-curtain ms-curtain-right"></span>
+
+            </div>
+
+
+            <!-- 문 -->
+            <div class="ms-door" aria-hidden="true">
+
+              <svg
+                viewBox="0 0 100 100"
+                preserveAspectRatio="none"
+              >
+                <path
+                  d="M 6 94 A 88 88 0 0 1 94 6"
+                  fill="none"
+                  stroke="#777777"
+                  stroke-width="1.5"
+                />
+
+                <path
+                  d="M 94 6 L 94 94"
+                  fill="none"
+                  stroke="#555555"
+                  stroke-width="2"
+                />
+
+                <circle
+                  cx="94"
+                  cy="94"
+                  r="3"
+                  fill="#777777"
+                />
+              </svg>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- 도면 아래 도구 -->
+        <div class="ms-toolbar" aria-label="편집 도구">
+
+          <button type="button" id="ms-undo">
+            ↶ 실행 취소
+          </button>
+
+          <button type="button" id="ms-redo">
+            ↷ 다시 실행
+          </button>
+
+          <button type="button" id="ms-delete">
+            선택 삭제
+          </button>
+
+          <button type="button" id="ms-reset">
+            전체 초기화
+          </button>
+
+          <div class="ms-toolbar-spacer"></div>
+
+          <div class="ms-zoom">
+
+            <button
+              type="button"
+              id="ms-zoom-out"
+              aria-label="축소"
+            >−</button>
+
+            <span id="ms-zoom-label">100%</span>
+
+            <button
+              type="button"
+              id="ms-zoom-in"
+              aria-label="확대"
+            >+</button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- =========================
+           오른쪽: 편집 패널
+      ========================= -->
+
+      <aside class="ms-inspector">
+
+        <!-- 가구 편집 -->
+        <div class="ms-panel ms-edit-panel">
+
+          <div class="ms-panel-heading">
+
+            <h3>가구 편집 <small>EDIT</small></h3>
+
+            <span
+              class="ms-selected-name"
+              id="ms-selected-name"
+            >
+              가구를 선택해 주세요.
+            </span>
+
+          </div>
+
+
+          <!-- 회전 -->
+          <div class="ms-control-group">
+
+            <h4>↻ 회전</h4>
+
+            <div class="ms-dual-buttons">
+
+              <button type="button" id="ms-rotate-left">
+                ↶ 90° 회전 (좌)
+              </button>
+
+              <button type="button" id="ms-rotate-right">
+                ↷ 90° 회전 (우)
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <!-- 가구 색상 -->
+          <div class="ms-control-group">
+
+            <h4>◉ 색상 변경</h4>
+
+            <div class="ms-colors" id="ms-colors">
+              <span class="ms-muted">
+                가구를 선택하면 색상이 표시됩니다.
+              </span>
+            </div>
+
+          </div>
+
+
+          <!-- 크기 -->
+          <div class="ms-control-group">
+
+            <h4>↔ 크기 조절</h4>
+
+            <div class="ms-range-row">
+
+              <input
+                type="range"
+                id="ms-size"
+                min="55"
+                max="160"
+                step="5"
+                value="100"
+                disabled
+                aria-label="선택한 가구 크기"
+              >
+
+              <output id="ms-size-value" for="ms-size">
+                100%
+              </output>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- 공간 설정 -->
+        <div class="ms-panel ms-space-panel">
+
+          <div class="ms-panel-heading">
+            <h3>공간 설정 <small>SPACE SETTING</small></h3>
+          </div>
+
+
+          <!-- 조명 -->
+          <div class="ms-control-group">
+
+            <h4>☀ 조명 (색온도)</h4>
+
+            <div class="ms-temperatures" id="ms-temperatures">
+
+              <button
+                type="button"
+                class="is-active"
+                data-temperature="warm"
+                aria-pressed="true"
+              >
+                <span class="ms-temp-preview ms-temp-warm"></span>
+                <span>전구색<br>2700K</span>
+              </button>
+
+              <button
+                type="button"
+                data-temperature="neutral"
+                aria-pressed="false"
+              >
+                <span class="ms-temp-preview ms-temp-neutral"></span>
+                <span>주백색<br>4000K</span>
+              </button>
+
+              <button
+                type="button"
+                data-temperature="cool"
+                aria-pressed="false"
+              >
+                <span class="ms-temp-preview ms-temp-cool"></span>
+                <span>주광색<br>6500K</span>
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <!-- 밝기 -->
+          <div class="ms-control-group">
+
+            <h4>☼ 밝기</h4>
+
+            <div class="ms-range-row">
+
+              <input
+                type="range"
+                id="ms-brightness"
+                min="0"
+                max="100"
+                step="5"
+                value="80"
+                aria-label="방 조명 밝기"
+              >
+
+              <output
+                id="ms-brightness-value"
+                for="ms-brightness"
+              >
+                80%
+              </output>
+
+            </div>
+
+          </div>
+
+
+          <!-- 바닥 색상 -->
+          <div class="ms-control-group">
+
+            <h4>▤ 바닥 색상</h4>
+
+            <div class="ms-floors" id="ms-floors">
+
+              <button
+                type="button"
+                class="is-active"
+                data-floor="0"
+                style="--ms-swatch:#f7f5f1"
+                aria-label="오프화이트 바닥"
+                title="오프화이트"
+              ></button>
+
+              <button
+                type="button"
+                data-floor="1"
+                style="--ms-swatch:#ecd9bc"
+                aria-label="밝은 우드 바닥"
+                title="밝은 우드"
+              ></button>
+
+              <button
+                type="button"
+                data-floor="2"
+                style="--ms-swatch:#c9cac9"
+                aria-label="그레이 바닥"
+                title="그레이"
+              ></button>
+
+              <button
+                type="button"
+                data-floor="3"
+                style="--ms-swatch:#99775e"
+                aria-label="월넛 바닥"
+                title="월넛"
+              ></button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </aside>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ==================================
      SCENE 08
      CLOSING
 ================================== -->
